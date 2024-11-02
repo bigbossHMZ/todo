@@ -1,0 +1,256 @@
+:root {
+    --color-primary: hsl(67, 50%, 90%);
+    --pre-primary-color :hsl(67, 50%, 95%);
+    --color-secondary: hsl(67, 50%, 10%);
+    --color-tertiary: hsl(127, 80%, 20%);
+    --color-accent: hsl(7, 80%, 20%);
+}
+.dark {
+    --color-primary: hsl(67, 50%, 10%);
+    --color-secondary: hsl(67, 50%, 90%);
+    --color-tertiary: hsl(127, 80%, 80%);
+    --color-accent: hsl(7, 80%, 80%);
+}
+
+html {
+    font-size: 12px;
+}
+
+@media (width >= 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+@media (width >= 996px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.body {
+    background-color: var(--color-primary);
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+
+    display: grid;
+    grid-template-rows: 4rem 1fr;
+    gap: 1rem;
+
+    grid-template-areas:
+        'header'
+        'main';
+}
+
+header {
+    color: var(--color-tertiary);
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+header button {
+    background-color: var(--pre-primary-color);
+    color: var(--color-secondary);
+    aspect-ratio: 1 / 1;
+    border-radius: 50px;
+    font-size: 1rem;
+    border: none;
+
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+}
+
+main {
+    grid-area: main;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.todo {
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+    background-color: var(--pre-primary-color);
+    border-radius: 20px;
+    max-width: 90%;
+}
+
+.todo-header {
+    color: var(--color-tertiary);
+}
+
+.todo-header h2 {
+    margin: 0.5rem;
+    padding: 0;
+}
+
+.item-wrapper {
+    margin: 0 1rem;
+}
+
+.item {
+    padding: 1rem;
+    border-bottom: 1px solid lightgray;
+}
+
+.todo-item {
+    display: grid;
+    grid-template-columns: 2rem auto;
+    grid-template-rows: auto auto auto;
+    gap: 0.3rem 1rem;
+
+    grid-template-areas:
+        'checkbox title'
+        'checkbox description'
+        'checkbox date';
+}
+
+.todo-item-checkbox {
+    grid-area: checkbox;
+}
+
+.checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--color-primary);
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+    border-radius: 50%;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #4caf50;
+}
+
+.todo-item-title {
+    grid-area: title;
+    padding: 0;
+    padding-top: 3px;
+    margin: 0;
+    color: var(--color-secondary);
+}
+
+.todo-item-description {
+    grid-area: description;
+    color: gray;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.todo-item-date {
+    grid-area: date;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.todo-item-date input {
+    border: none;
+    color: grey;
+    background-color: transparent;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+input[type="date"]::-webkit-inner-spin-button {
+    display: none; /* Hides spinner on some browsers */
+}
+
+.todo-footer {
+    padding: 1rem;
+}
+
+.add-todo-item-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.add-todo-item-btn {
+    height: 3rem;
+    width: 30%;
+    border: 1px solid var(--color-tertiary);
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--pre-primary-color) 0%, var(--color-tertiary) 100%);
+    border-radius: 15px;
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+    color: var(--color-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-todo-item-btn:hover {
+    background: linear-gradient(135deg, var(--color-tertiary) 0%, var(--pre-primary-color) 100%);
+}
+
+
+.todo-form {
+    display: grid;
+
+    grid-template-rows: 1fr 2fr 1fr;
+
+    grid-template-areas:
+        'title'
+        'description'
+        'footer';
+
+    gap: 0.5rem;
+
+}
+
+.todo-form-title-input {
+    grid-area: title;
+    border: none;
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+.todo-form-description-input {
+    grid-area: description;
+    border: none;
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+.todo-form-footer {
+    grid-area: footer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.todo-form-cancel-btn {
+    border: none;
+    background-color: var(--color-primary);
+    border-radius: 6px;
+    height: 2rem;
+    width: 5rem;
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+}
+
+.todo-form-add-btn {
+    border: none;
+    background-color: var(--color-tertiary);
+    color: var(--color-primary);
+    border-radius: 6px;
+    height: 2rem;
+    width: 6rem;
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+}
+
+.todo-form-buttons {
+    display: flex;
+    gap: 1rem;
+}
