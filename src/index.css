@@ -16,18 +16,6 @@ html {
     font-size: 12px;
 }
 
-@media (width >= 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-@media (width >= 996px) {
-    html {
-        font-size: 20px;
-    }
-}
-
 body {
     margin: 0;
     padding: 0;
@@ -79,7 +67,8 @@ main {
     box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
     background-color: var(--pre-primary-color);
     border-radius: 20px;
-    max-width: 90%;
+    max-width: 80%;
+    min-width: 80%;
 }
 
 .todo-header {
@@ -100,9 +89,13 @@ main {
     border-bottom: 1px solid lightgray;
 }
 
+.todo-item:hover {
+    background-color: var(--color-primary);
+}
+
 .todo-item {
     display: grid;
-    grid-template-columns: 2rem auto;
+    grid-template-columns: 2rem auto 2rem;
     grid-template-rows: auto auto auto;
     gap: 0.3rem 1rem;
 
@@ -114,6 +107,18 @@ main {
 
 .todo-item-checkbox {
     grid-area: checkbox;
+}
+
+.todo-item-remove-btn {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.todo-item-remove-btn:hover {
+    color: #ff0000;
+    transform: scale(1.1);
 }
 
 .checkbox {
@@ -153,10 +158,21 @@ input[type="checkbox"]:checked {
     gap: 0.5rem;
 }
 
-.todo-item-date input {
+.todo-item-date-input {
     border: none;
     color: grey;
     background-color: transparent;
+}
+
+.todo-item-date-input:hover {
+    background-color: var(--color-primary);
+}
+
+
+.todo-item-date-input:focus {
+    background-color: var(--color-primary);
+    outline: 2px solid var(--color-tertiary);
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -179,9 +195,9 @@ input[type="date"]::-webkit-inner-spin-button {
 }
 
 .add-todo-item-btn {
-    height: 3rem;
+    height: 2.5rem;
     width: 30%;
-    border: 1px solid var(--color-tertiary);
+    border: none;
     font-size: 1.3rem;
     background: linear-gradient(135deg, var(--pre-primary-color) 0%, var(--color-tertiary) 100%);
     border-radius: 15px;
@@ -192,7 +208,7 @@ input[type="date"]::-webkit-inner-spin-button {
 }
 
 .add-todo-item-btn:hover {
-    background: linear-gradient(135deg, var(--color-tertiary) 0%, var(--pre-primary-color) 100%);
+    transform: scale(1.05);
 }
 
 
@@ -215,6 +231,21 @@ input[type="date"]::-webkit-inner-spin-button {
     border: none;
     background-color: transparent;
     color: var(--color-secondary);
+    border-radius: 12px;
+}
+
+.todo-form-title-input:hover {
+    background-color: var(--color-primary);
+}
+
+.todo-form-title-input:focus {
+    background-color: var(--color-primary);
+    outline: 2px solid var(--color-tertiary);
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+}
+
+.todo-form-title-input::placeholder {
+    font-size: 16px;
 }
 
 .todo-form-description-input {
@@ -222,7 +253,19 @@ input[type="date"]::-webkit-inner-spin-button {
     border: none;
     background-color: transparent;
     color: var(--color-secondary);
+    border-radius: 10px;
 }
+
+.todo-form-description-input:hover {
+    background-color: var(--color-primary);
+}
+
+.todo-form-description-input:focus {
+    background-color: var(--color-primary);
+    outline: 2px solid var(--color-tertiary);
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+}
+
 
 .todo-form-footer {
     grid-area: footer;
@@ -253,4 +296,30 @@ input[type="date"]::-webkit-inner-spin-button {
 .todo-form-buttons {
     display: flex;
     gap: 1rem;
+}
+
+.checked {
+    text-decoration: line-through;
+}
+
+@media (width >= 768px) {
+    html {
+        font-size: 16px;
+    }
+
+    .todo {
+        max-width: 60%;
+        min-width: 60%;
+    }
+}
+
+@media (width >= 996px) {
+    html {
+        font-size: 20px;
+    }
+
+    .todo {
+        max-width: 60%;
+        min-width: 60%;
+    }
 }

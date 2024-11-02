@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from 'react';
 
-// créer de la persistence avec le local storage.
+// créer de la persistence avec le local storage. -- DONE --
 // ajouter un bouton pour revenir en arrière ou avancer : timetravel undo redo
 // créer un layout ou on peut ajouter plusieurs todo avec des titres différents
-// ajouter un bouton pour supprimer un item
+// ajouter un bouton pour supprimer un item -- DONE --
 // ajouter un sort checked puis unchecked
 // ajouter un filtre checked unchecked
 
 // style
-// styliser le hover sur un item
-// ajouter un etat check pour l'item pour barrer le text
+
+// styliser le hover sur un item -- DONE --
+// ajouter un etat check pour l'item pour barrer le text -- DONE --
 // mettre en couleur accent les todos avec la date du jour.
-// research how to and manage the size of the component better, it relies too much on the size ho its children,
-    // I should put some min width on the component and max width.
+// research how to and manage the size of the component better, it relies too much on the size ho its children, -- DONE --
+    // I should put some min width on the component and max width. -- DONE --
 
 
 
@@ -65,8 +66,22 @@ function Todo() {
         setTodoItems(updatedTodos);
     }
 
+    const updateTodoChecked = (index, newCheckedValue) => {
+        const updatedTodos = [...todoItems];
+        updatedTodos[index] = {...updatedTodos[index], checked: newCheckedValue};
+
+        setTodoItems(updatedTodos);
+    }
+
     const addNewTodo = (new_todo) => {
         setTodoItems([...todoItems, new_todo]);
+    }
+
+    const removeTodo = (index) => {
+        const updatedTodos = [...todoItems];
+        updatedTodos.splice(index, 1);
+
+        setTodoItems(updatedTodos);
     }
 
     return (
@@ -76,6 +91,8 @@ function Todo() {
                 <div className="item-wrapper">
                     <TodoItem
                         onDateChange={(newDate) => updateTodoDate(index, newDate)}
+                        onCheckedChange={(checked) => updateTodoChecked(index, checked)}
+                        handleRemoveBtn={() => removeTodo(index)}
                         todoItem={todoItem}
                         key={todoItem.title} />
                 </div>
@@ -93,27 +110,39 @@ function TodoHeader({ title }) {
     </div>
 }
 
-function TodoItem({ todoItem, onDateChange }) {
+function TodoItem({ todoItem, onDateChange, onCheckedChange, handleRemoveBtn }) {
     return <div className="todo-item item">
-        <TodoItemCheckBox checked={todoItem.checked} />
-        <TodoItemHeader title={todoItem.title} />
-        {todoItem.description && <TodoItemDescription description={todoItem.description} />}
+        <TodoItemCheckBox checked={todoItem.checked} onChange={(e) => onCheckedChange(e.target.checked)} />
+        <TodoItemHeader checked={todoItem.checked} title={todoItem.title} />
+        {todoItem.description && <TodoItemDescription description={todoItem.description} checked={todoItem.checked} />}
         {todoItem.date && <TodoItemDate value={todoItem.date} onChange={(e) => onDateChange(e.target.value)} />}
+        <TodoItemRemoveButton handleOnClick={handleRemoveBtn} />
     </div>
 }
+
+function TodoItemRemoveButton({ handleOnClick }) {
+    return <button className="todo-item-remove-btn" onClick={handleOnClick}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M3 6h18" stroke-width="2"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" stroke-width="2"/>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke-width="2"/>
+        </svg>
+    </button>
+}
+
 
 function TodoItemCheckBox({ checked, onChange }) {
     return <div className="todo-item-checkbox">
-        <input type="checkbox" className="checkbox" value={checked} onChange={onChange}/>
+        <input type="checkbox" className="checkbox" checked={checked} onChange={onChange}/>
     </div>
 }
 
-function TodoItemHeader({ title }) {
-    return <h3 className="todo-item-title">{title}</h3>
+function TodoItemHeader({ title, checked }) {
+    return <h3 className={`todo-item-title ${checked ? 'checked' : ''}`}>{title}</h3>
 }
 
-function TodoItemDescription({ description }) {
-    return <p className="todo-item-description">{description}</p>
+function TodoItemDescription({ description, checked }) {
+    return <p className={`todo-item-description ${checked ? 'checked' : ''}`}>{description}</p>
 }
 
 function TodoItemDate({ value, onChange }) {
@@ -130,7 +159,7 @@ function TodoItemDateLogo() {
 function TodoItemDateInput({ value, onChange }) {
     return <input
         type="date"
-        className="todo-item-date"
+        className="todo-item-date-input"
         value={value || ""}
         onChange={onChange}
     />;
