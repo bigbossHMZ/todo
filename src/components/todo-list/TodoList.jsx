@@ -2,20 +2,43 @@ import React, { useState } from 'react';
 import { useTodoLists } from "../../hooks/useTodoLists";
 import { ReactComponent as PlusIcon } from '../../../ressources/plus.svg';
 import { Todo, TodoForm } from '../todo/Todo';
+import '../../types/types';
 
-// continuer a integrer les differents endpoints
-// ajouter les JSdocs et comprendre comment ça marche
-// creer todo
-// mettre a jour todo
-// supprimer todo
-// faire encore du refactoring pour simplifier
+// ajouter des JSdocs et comprendre comment ça marche ____ OK
+// creer todo ____ OK
+// continuer a integrer les differents endpoints ___ OK
+// supprimer todo ___ OK
+// mettre a jour todo ___ EN COURS
+    // Gérer le cas de la date, il faut qu'il y ait la timezone.
+// faire encore du refactoring pour simplifier ___ EN COURS
+    // supprimer les component inutiles, pas besoin d'etre trop atomique, ca devient moin claire
+    // mettre les components en commun dans un autre fichier.
+// Continuer de documents les différents fonction et components ____ EN COURS
+// Générer une DOC JSDOC
 // faire le toggle dark mode light mode
 // ameliorer le grid layout
 // améliorer la taille des elements
 // changer le style du bouton pour ajouter une nouvelle liste
 
+/**
+    * React Component
+    *
+    * Renders the list of todo lists and provide functionality to add and remove lists.
+    * Displys a loading state while date is being fetched.
+    *
+    * @returns {JSX.Element} The rendered JSX of the TodoLists component.
+*/
 export function TodoLists() {
-    const { todoLists, loading, addTodoList, removeTodoList } = useTodoLists();
+    const {
+        todoLists,
+        loading,
+        createTodoList,
+        deleteTodoList,
+        deleteTodo,
+        updateTodo,
+        createTodo
+    } = useTodoLists();
+
     const [isCreatingTodoList, setIsCreatingTodoList] = useState(false);
 
     if (loading) return <p>Loading...</p>
@@ -26,7 +49,10 @@ export function TodoLists() {
                 <div key={list.id} className="card">
                     <TodoList
                         todoList={list}
-                        removeTodoList={removeTodoList}
+                        deleteTodoList={deleteTodoList}
+                        deleteTodo={deleteTodo}
+                        updateTodo={updateTodo}
+                        createTodo={createTodo}
                     />
                 </div>
             ))
@@ -35,7 +61,7 @@ export function TodoLists() {
             {
                 isCreatingTodoList ?
                     <TodoListForm
-                        addTodoList={addTodoList}
+                        createTodoList={createTodoList}
                         toggleIsCreating={() => setIsCreatingTodoList(false)}
                     /> :
                     <AddTodoListBtn
@@ -46,25 +72,48 @@ export function TodoLists() {
     </>
 };
 
+/**
+    * React Component
+    *
+    * Button component to trigger the addition of a new todo list.
+    *
+    * Renders a button with a plus icon that, when clicked, invokes the provided `handleOnClick` function.
+    *
+    * @param {object} props
+    * @param {Function} props.handleOnClick - Callback function to handle the button click even.
+    * @returns @returns {JSX.Element}
+*/
 function AddTodoListBtn({ handleOnClick }) {
     return <button onClick={handleOnClick} className="add-todo-list-btn">
         <PlusIcon />
     </button>
 }
 
-function TodoListForm({ addTodoList, toggleIsCreating }) {
+
+/**
+    * React Component.
+    *
+    * Form to create a new todo list. Accepts user input and submits to add the todo list.
+    *
+    * @param {object} props
+    * @param {function(TodoListCreate): Promise<TodoList>} props.createTodoList - Function to add new todo list. Provided by `useTodoList` hook.
+    * @param {function} props.toggleIsCreating - Function to toggle the creation state.
+    *
+    * @returns {JSX.Element}
+*/
+function TodoListForm({ createTodoList, toggleIsCreating }) {
     const [todoListCreate, setTodoListCreate] = useState({
         title: ""
     })
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            addTodoList(todoListCreate);
+            await createTodoList(todoListCreate);
         } catch(error) {
             console.error("An error occurred while creating todo list", error);
         } finally {
-            toggleIsCreating()
+            toggleIsCreating();
         }
     }
 
@@ -85,44 +134,23 @@ function TodoListForm({ addTodoList, toggleIsCreating }) {
 }
 
 
-function TodoList({ todoList, removeTodoList }) {
-    // const [todoItems, setTodoItems] = useState([]);
-
-    // useEffect(() => {
-    //     localStorage.setItem("todoItems", JSON.stringify(todoItems));
-    // }, [todoItems]); // this effect will run each time todoItems state is modified.
-
-    // const updateTodoDate = (index, newDate) => {
-    //     const updatedTodos = [...todoItems];
-    //     updatedTodos[index] = {...updatedTodos[index], date: newDate};
-
-    //     setTodoItems(updatedTodos);
-    // }
-
-    const updateTodoChecked = (index, newCheckedValue) => {
-        // const updatedTodos = [...todoItems];
-        // updatedTodos[index] = {...updatedTodos[index], checked: newCheckedValue};
-
-        // setTodoItems(updatedTodos);
-        console.log("updateTodoChecked");
-    }
-
-    const addNewTodo = (new_todo) => {
-        // setTodoItems([...todoItems, new_todo]);
-        console.log("addNewTodo");
-    }
-
-    const removeTodo = (index) => {
-        // const updatedTodos = [...todoItems];
-        // updatedTodos.splice(index, 1);
-
-        // setTodoItems(updatedTodos);
-        console.log("removeTodo")
-    }
-
+/**
+    * React Component
+    *
+    * A todo lists with all it's todo item.
+    *
+    * Renders a todo list, with delete button, all the children todos and a footer to add an item.
+    *
+    * @param {object} props
+    * @param {TodoList} props.todoList - Object containing the todo list to render
+    * @param {function(number): Promise<TodoList>} - Function to delete a todo list by it's ID. Provided by `useTodoLists` hook.
+    *
+    * @returns {JSX.Element}
+ */
+function TodoList({ todoList, deleteTodoList, deleteTodo, updateTodo, createTodo }) {
     const handleRemoveTodoList = () => {
         try {
-            removeTodoList(todoList.id)
+            deleteTodoList(todoList.id)
         } catch(error) {
             console.error("An error occured while deleting todo list", error)
         }
@@ -139,11 +167,12 @@ function TodoList({ todoList, removeTodoList }) {
                     <Todo
                         onDateChange={(newDate) => updateTodoDate(index, newDate)}
                         onCheckedChange={(checked) => updateTodoChecked(index, checked)}
-                        handleRemoveBtn={() => removeTodo(index)}
+                        deleteTodo={deleteTodo}
+                        updateTodo={updateTodo}
                         todo={todo} />
                 </div>
             ))}
-            <TodoListFooter addNewTodo={addNewTodo} />
+            <TodoListFooter createTodo={createTodo} todoListId={todoList.id} />
         </div>
     );
 };
@@ -168,7 +197,7 @@ function RemoveButton({ handleOnClick }) {
     </button>
 }
 
-function TodoListFooter({ addNewTodo }) {
+function TodoListFooter({ createTodo, todoListId }) {
     const [isAddingTask, setIsAddingTask] = useState(false);
 
     const handleAddNewTaskBtn = () => {
@@ -179,15 +208,23 @@ function TodoListFooter({ addNewTodo }) {
         setIsAddingTask(false);
     }
 
-    const handleFormAddBtn = (e) => {
-        addNewTodo(e);
-        setIsAddingTask(false);
+    const handleTodoCreation = async (todoCreate) => {
+        try {
+            await createTodo({...todoCreate, todoListId: todoListId});
+            setIsAddingTask(false);
+        } catch(error) {
+            console.error("An error has occured while creating todo.", error);
+        }
+
     }
 
     return <div className="todo-footer">
         {!isAddingTask ?
             <AddTodoBtn handle={handleAddNewTaskBtn} /> :
-            <TodoForm handleCancelBtn={handleFormCancelBtn} handleAddBtn={handleFormAddBtn} />
+            <TodoForm
+                handleCancelBtn={handleFormCancelBtn}
+                handleTodoCreation={handleTodoCreation}
+            />
         }
     </div>
 }
