@@ -47,7 +47,7 @@ const toSnakeCase = (obj) => {
 /**
     * Function
     *
-    * Utility function to convert snake_case keys to camelCase
+    * Utility function to convert snake_case keys to camelCase.
     *
     * @param {obj} obj Object whose attribute names are to be converted to camelCase.
     * @returns

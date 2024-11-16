@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TodoLists } from './components/todo-list/TodoList'
+import DarkModeToggle from './components/DarkModeToggle'
 
 // ajouter un sort checked puis unchecked
 // ajouter un filtre checked unchecked
@@ -12,14 +13,10 @@ function Logo() {
     return <h1>Todo.</h1>
 }
 
-function DarkModeToggle() {
-    return <button className="dark-mode-toggle">Dark</button>
-}
-
-function Header() {
+function Header({isDark, setIsDark}) {
     return <header>
         <Logo />
-        <DarkModeToggle />
+        <DarkModeToggle {...{isDark, setIsDark}} />
     </header>
 }
 
@@ -30,8 +27,10 @@ function Main() {
 }
 
 function Body() {
-    return <div className="body">
-        <Header />
+    const [isDark, setIsDark] = useState(false);
+
+    return <div className={`body ${isDark && 'dark'}`}>
+        <Header {...{isDark, setIsDark}}/>
         <Main />
     </div>
 };
