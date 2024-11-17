@@ -1,4 +1,4 @@
-import "../types/types";
+import "@/types/types";
 
 const BASE_URL = "http://127.0.0.1:8000";
 
@@ -67,7 +67,7 @@ const toCamelCase = (obj) => {
     return obj;
 };
 
-const service = {
+const todoListService = {
     /**
         * Function
         *
@@ -179,4 +179,4 @@ const service = {
     },
 };
 
-export default service;
+export default todoListService;

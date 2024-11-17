@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import service from '../services/service'
-import '../types/types'
+import { todoListService } from '@/services';
+import { useEffect, useState } from 'react';
+import '../types/types';
 
 /**
     * Custom hook to manage the lifecycle of todo lists.
@@ -13,12 +13,11 @@ import '../types/types'
     * @property {function(TodoListCreate): Promise<TodoList>} createTodoList - A function to add a new todo list.
     * @property {function(number): Promise<TodoList>} deleteTodoList - A function to remove a todo list by its ID.
     * @property {function(TodoCreate): Promise<Todo>} createTodo - A function to add a new todo.
-    * @property {function(number, TodoUpdate): Promise<TodoList>} updateTodo - A function update an existing todo.
+    * @property {function(number, TodoUpdate): Promise<Todo>} updateTodo - A function update an existing todo.
     * @property {function(number): Promise<Todo>} deleteTodo - A function to remove a todo by its ID.
-    *
     * @returns {TodoListsManager} An object representing the state of todo lists, loading states and functions for CRUD Operations.
 */
-export const useTodoLists = () => {
+const useTodoLists = () => {
     const [todoLists, setTodoLists] = useState([]);
     const [loading, setLoading] = useState(true)
 
@@ -26,7 +25,7 @@ export const useTodoLists = () => {
         const fetchTodoLists = async () => {
             setLoading(true);
             try {
-                const data = await service.getTodoLists();
+                const data = await todoListService.getTodoLists();
                 setTodoLists(data);
             } catch (error) {
                 console.error("Failed to fetch todo lists:", error);
@@ -38,13 +37,13 @@ export const useTodoLists = () => {
     }, []);
 
     const createTodoList = async (todoListCreate) => {
-        const newTodoList = await service.createTodoList(todoListCreate);
+        const newTodoList = await todoListService.createTodoList(todoListCreate);
         setTodoLists(prevTodoLists => [...prevTodoLists, newTodoList])
         return newTodoList;
     }
 
     const deleteTodoList = async (todoListId) => {
-        const deletedTodoList = await service.deleteTodoList(todoListId);
+        const deletedTodoList = await todoListService.deleteTodoList(todoListId);
         setTodoLists(prevTodoLists =>
             prevTodoLists.filter(todoList => todoList.id !== deletedTodoList.id)
         );
@@ -52,10 +51,8 @@ export const useTodoLists = () => {
     }
 
     const createTodo = async (todoCreate) => {
-        const newTodo = await service.createTodo(todoCreate);
+        const newTodo = await todoListService.createTodo(todoCreate);
         console.log("after camelCase", newTodo);
-        // console.log("New todo from backend:", newTodo);
-        // console.log("Current todoLists:", todoLists);
 
         // Immutably add the new todo to the todo list with id newtodo.todoListId.
         setTodoLists(prevTodoLists => {
@@ -71,7 +68,7 @@ export const useTodoLists = () => {
     }
 
     const updateTodo = async (todoId, todoUpdate) => {
-        const updatedTodo = await service.updateTodo(todoId, todoUpdate);
+        const updatedTodo = await todoListService.updateTodo(todoId, todoUpdate);
         // update todo with id todoId within todo list with id updatedTodo.todoListId in todoLists
         setTodoLists(prevTodoLists => prevTodoLists.map(todoList =>
             todoList.id == updatedTodo.todoListId
@@ -89,14 +86,15 @@ export const useTodoLists = () => {
     }
 
     const deleteTodo = async (todoId) => {
-        const deletedTodo = await service.deleteTodo(todoId);
+        const deletedTodo = await todoListService.deleteTodo(todoId);
         //remove todo with id todoId in todo list with id deletedTodo.todoListId
         setTodoLists(prevTodoLists => prevTodoLists.map(todoList =>
             todoList.id == deletedTodo.todoListId
-            ? {...todoList, todos:
-                todoList.todos.filter(todo => todo.id !== todoId)
-            }
-            : todoList
+                ? {
+                    ...todoList, todos:
+                        todoList.todos.filter(todo => todo.id !== todoId)
+                }
+                : todoList
         ));
         return deletedTodo;
     }
@@ -114,3 +112,5 @@ export const useTodoLists = () => {
         deleteTodo
     }
 }
+
+export default useTodoLists;
