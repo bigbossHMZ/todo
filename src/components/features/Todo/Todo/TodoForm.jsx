@@ -1,3 +1,4 @@
+import { BaseInput, Button, INPUT_TYPES, SIZES, TextArea, VARIANTS } from '@components/ui';
 import React, { useState } from 'react';
 
 
@@ -15,59 +16,70 @@ export default function TodoForm({ handleCancelBtn, handleTodoCreation }) {
             return;
 
         try {
-            await handleTodoCreation(todoCreate);
+            const formData = {
+                ...todoCreate,
+                date: new Date(todoCreate.date).toISOString()
+            };
+            await handleTodoCreation(formData);
         } catch (error) {
             console.error("An error has occurred while creating todo.", error);
         }
 
     }
 
-    return <div className="todo-form">
+    return <>
         <form onSubmit={handleSubmit}>
-            <TodoFormTitleInput
-                value={todoCreate.title}
-                onChange={(e) => setTodoCreate({ ...todoCreate, title: e.target.value })}
-            />
-            <TodoFormDescriptionInput
-                value={todoCreate.description}
-                onChange={(e) => setTodoCreate({ ...todoCreate, description: e.target.value })}
-            />
-            <div className="todo-form-footer">
-                <TodoDate
-                    value={todoCreate.date}
-                    onChange={(e) => setTodoCreate({ ...todoCreate, date: e.target.value })}
-                />
-                <div className="todo-form-buttons">
-                    <button
-                        className="todo-form-cancel-btn"
-                        onClick={handleCancelBtn}
-                    >cancel</button>
-                    <button
-                        type='submit'
-                        className="todo-form-add-btn">
-                        Add
-                    </button>
+            <div className="form-container">
+                <div className='row'>
+                    <BaseInput
+                        value={todoCreate.title}
+                        onChange={(e) => setTodoCreate({
+                            ...todoCreate, title: e.target.value
+                        })}
+                        placeholder='Title...'
+                        borderVariant={VARIANTS.SECONDARY}
+                    />
+                </div>
+                <div className='row'>
+                    <TextArea
+                        value={todoCreate.description}
+                        onChange={(e) => setTodoCreate({
+                            ...todoCreate, description: e.target.value
+                        })}
+                        placeholder='Description...'
+                        borderVariant={VARIANTS.SECONDARY}
+                    />
+                </div>
+                <div className='row'>
+                    <BaseInput
+                        type={INPUT_TYPES.DATETIME_LOCAL}
+                        value={todoCreate.date}
+                        onChange={(e) =>
+                            setTodoCreate({
+                                ...todoCreate, date: e.target.value
+                            })
+                        }
+                        borderVariant={VARIANTS.SECONDARY}
+                    />
+                    <div className="buttonsContainer">
+                        <Button
+                            type='reset'
+                            onClick={handleCancelBtn}
+                            bgVariant={VARIANTS.PRIMARY}
+                            size={SIZES.SMALL}
+                        >
+                            cancel
+                        </Button>
+                        <Button
+                            type='submit'
+                            bgVariant={VARIANTS.SECONDARY}
+                            txtVariant={VARIANTS.PRIMARY}
+                        >
+                            Add
+                        </Button>
+                    </div>
                 </div>
             </div>
         </form>
-    </div>
-}
-
-function TodoFormTitleInput({ value, onChange }) {
-    return <input
-        className="todo-form-title-input"
-        type="text"
-        placeholder="Task name here..."
-        value={value}
-        onChange={onChange}
-    />
-}
-
-function TodoFormDescriptionInput({ value, onChange }) {
-    return <textarea
-        className="todo-form-description-input"
-        placeholder="Description"
-        value={value}
-        onChange={onChange}
-    />
+    </>
 }

@@ -165,44 +165,6 @@ main {
     text-overflow: ellipsis;
 }
 
-.todo-item-date {
-    grid-area: date;
-    display: flex;
-    gap: 0.5rem;
-}
-
-.todo-item-date-input {
-    border: none;
-    color: grey;
-    background-color: transparent;
-}
-
-.todo-item-date-input:hover {
-    background-color: var(--color-primary);
-    transition: all 0.2s ease;
-}
-
-
-.todo-item-date-input:focus {
-    background-color: var(--color-primary);
-    outline: 2px solid var(--color-tertiary);
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-    transition: all 0.2s ease;
-}
-
-input[type="date"]::-webkit-calendar-picker-indicator {
-    display: none;
-    /* Chrome, Safari, Opera */
-}
-
-input[type="date"]::-webkit-inner-spin-button {
-    display: none;
-    /* Hides spinner on some browsers */
-}
-
-.todo-footer {
-    padding: 1rem;
-}
 
 .add-todo-item-btn-container {
     display: flex;
@@ -229,91 +191,54 @@ input[type="date"]::-webkit-inner-spin-button {
 }
 
 
-.todo-form {
+.todo-footer {
+    padding: 1rem;
+}
+
+.form-container {
     display: grid;
-
-    grid-template-rows: 1fr 2fr 1fr;
-
-    grid-template-areas:
-        'title'
-        'description'
-        'footer';
-
+    grid-template-columns: 1fr;
     gap: 0.5rem;
-
+    width: 100%;
 }
 
-.todo-form-title-input {
-    grid-area: title;
-    border: none;
-    background-color: transparent;
-    color: var(--color-secondary);
-    border-radius: 12px;
+.row {
+    width: 100%;
 }
 
-.todo-form-title-input:hover {
-    background-color: var(--color-primary);
+.row input,
+.row textarea {
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.todo-form-title-input:focus {
-    background-color: var(--color-primary);
-    outline: 2px solid var(--color-tertiary);
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-}
-
-.todo-form-title-input::placeholder {
-    font-size: 16px;
-}
-
-.todo-form-description-input {
-    grid-area: description;
-    border: none;
-    background-color: transparent;
-    color: var(--color-secondary);
-    border-radius: 10px;
-}
-
-.todo-form-description-input:hover {
-    background-color: var(--color-primary);
-}
-
-.todo-form-description-input:focus {
-    background-color: var(--color-primary);
-    outline: 2px solid var(--color-tertiary);
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-}
-
-
-.todo-form-footer {
-    grid-area: footer;
+.row:last-child {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
-.todo-form-cancel-btn {
-    border: none;
-    background-color: var(--color-primary);
-    border-radius: 6px;
-    height: 2rem;
-    width: 5rem;
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+.row:last-child input {
+    flex: auto;
 }
 
-.todo-form-add-btn {
-    border: none;
-    background-color: var(--color-tertiary);
-    color: var(--color-primary);
-    border-radius: 6px;
-    height: 2rem;
-    width: 6rem;
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-}
-
-.todo-form-buttons {
+.row:last-child .buttonsContainer {
     display: flex;
     gap: 1rem;
 }
+
+/*
+.row {
+    display: flex;
+} */
+
+/* .row>* {
+    justify-self: stretch;
+} */
+
+
+
+
 
 .checked {
     text-decoration: line-through;
