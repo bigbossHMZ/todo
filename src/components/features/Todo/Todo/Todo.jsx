@@ -1,3 +1,4 @@
+import { Checkbox, SIZES } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
 
@@ -69,9 +70,11 @@ export default function Todo({ todo, deleteTodo, updateTodo }) {
     }
 
     return <div className="todo-item item">
-        <TodoCheckBox
+        <Checkbox
             checked={todo.checked}
             onChange={handleCheckedUpdate}
+            round={true}
+            size={SIZES.LARGE}
         />
         <TodoHeader
             checked={todo.checked}
@@ -93,17 +96,6 @@ export default function Todo({ todo, deleteTodo, updateTodo }) {
             />}
         <TodoRemoveButton
             handleOnClick={handleRemoveTodo}
-        />
-    </div>
-}
-
-function TodoCheckBox({ checked, onChange }) {
-    return <div className="todo-item-checkbox">
-        <input
-            type="checkbox"
-            className="checkbox"
-            checked={checked}
-            onChange={onChange}
         />
     </div>
 }

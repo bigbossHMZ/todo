@@ -1,5 +1,5 @@
 import { TodoLists } from '@/components/features/Todo';
-import { Button, DarkModeToggle } from '@/components/ui';
+import { DarkModeToggle } from '@/components/ui';
 import React, { useState } from 'react';
 
 
@@ -18,7 +18,6 @@ function Logo() {
 function Header({ isDark, setIsDark }) {
     return <header>
         <Logo />
-        <Button>Button</Button>
         <DarkModeToggle {...{ isDark, setIsDark }} />
     </header>
 }

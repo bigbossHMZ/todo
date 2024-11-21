@@ -34,8 +34,8 @@ export default function Checkbox({
     ...props
 }) {
 
-    const handleCheckedChange = () => {
-        onChange?.();
+    const handleCheckedChange = (e) => {
+        onChange?.(e);
     }
 
     const inputClasses = [

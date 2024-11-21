@@ -5,6 +5,7 @@
     --color-tertiary: hsl(107, 80%, 20%);
     --color-accent: hsl(347, 80%, 20%);
 }
+
 .dark {
     --color-primary: hsl(47, 50%, 10%);
     --pre-primary-color: hsl(47, 50%, 15%);
@@ -79,7 +80,7 @@ main {
     transition: all 0.2s ease;
 }
 
-@media (width >= 768px) {
+@media (width >=768px) {
     main {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -146,21 +147,6 @@ main {
     transform: scale(1.1);
 }
 
-.checkbox {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    background-color: var(--color-accent);
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-    border-radius: 50%;
-    transition: all 0.2s ease;
-}
-
-input[type="checkbox"]:checked {
-    background-color: #4caf50;
-}
-
 .todo-item-title {
     grid-area: title;
     padding: 0;
@@ -205,11 +191,13 @@ input[type="checkbox"]:checked {
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-    display: none; /* Chrome, Safari, Opera */
+    display: none;
+    /* Chrome, Safari, Opera */
 }
 
 input[type="date"]::-webkit-inner-spin-button {
-    display: none; /* Hides spinner on some browsers */
+    display: none;
+    /* Hides spinner on some browsers */
 }
 
 .todo-footer {
@@ -378,7 +366,7 @@ input[type="date"]::-webkit-inner-spin-button {
     transition: all 0.3s ease;
 }
 
-@media (width >= 768px) {
+@media (width >=768px) {
     html {
         font-size: 12px;
     }
@@ -389,7 +377,7 @@ input[type="date"]::-webkit-inner-spin-button {
     } */
 }
 
-@media (width >= 996px) {
+@media (width >=996px) {
     html {
         font-size: 16px;
     }
