@@ -1,36 +1,26 @@
+import { Button } from '@components/ui';
 import React from 'react';
 import { ReactComponent as MoonIcon } from './assets/moon-crescent.svg';
-import { ReactComponent as SunIcon } from './assets/sunny-day.svg'
-import './DarkModeToggle.css'
+import { ReactComponent as SunIcon } from './assets/sunny-day.svg';
+import * as styles from './DarkModeToggle.module.css';
 
-const PREFIX = 'dark-mode-toggle'
-
-
-function cx(...classes) {
-    return classes
-        .flat()
-        .map(className => {
-            if (!className) return ''
-            return `${PREFIX}-${className}`;
-        })
-        .filter(Boolean)
-        .join(' ')
-}
 
 export default function DarkModeToggle({ isDark, setIsDark }) {
     return (
-        <button
-            className={cx('button')}
+        <Button
+            className={styles.button}
+            round='true'
+            txtVariant='secondary'
             onClick={() => setIsDark(!isDark)}
         >
-            <div className={cx('icon-container')}>
-                <div className={cx('icon', 'sun-icon', isDark && 'active')}>
-                    <SunIcon />
+            <div className={styles.container}>
+                <div className={`${styles.icon} ${isDark && styles.active}`}>
+                    <SunIcon className={styles.svg} />
                 </div>
-                <div className={cx('icon', 'moon-icon', !isDark && 'active')}>
-                    <MoonIcon />
+                <div className={`${styles.icon} ${!isDark && styles.active}`}>
+                    <MoonIcon className={styles.svg} />
                 </div>
             </div>
-        </button>
+        </Button>
     );
 }

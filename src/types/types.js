@@ -1,3 +1,4 @@
+// ============== features ===================
 /**
     * @typedef {Object} TodoList - TodoList Object as returned by backend's 'TodoListResponse'.
     * @property {number} id
@@ -45,3 +46,31 @@
     * @property {Date} [date] - Must contain timezone information.
     * @property {boolean} [checked]
 */
+
+// ============= ui ================
+/**
+ * @typedef {'primary' | 'secondary' | 'tertiary' | 'accent'} Variant
+ */
+
+/**
+ * @typedef {'small' | 'medium' | 'large'} Size
+ */
+
+/**
+ * @typedef {'text' | 'textarea' | 'date' | 'checkbox'} InputType
+ */
+
+
+// FIELD
+/**
+ * @typedef {Object} ValidationResult - Validation result as expected by field logic hook
+ * @property {boolean} isValid
+ * @property {string} [errorMessage]
+ * @property {string} [warningMessage]
+ */
+
+/**
+ * @callback ValidationFn - callback function for error validation.
+ * @param {any} value
+ * @returns {ValidationResult}
+ */

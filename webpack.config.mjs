@@ -9,10 +9,11 @@ export default {
     entry: "./src/index.jsx",
     output: {
         path: _resolve(__dirname, "dist"),
-        filename: "bundle.js"
+        filename: "bundle.js",
+        clean: true
     },
     resolve: {
-        extensions: [".js", ".jsx", ".svg"],
+        extensions: [".js", ".jsx", ".svg", ".css", ".json"],
         alias: {
             '@': _resolve(__dirname, 'src'),
             '@components': _resolve(__dirname, 'src/components'),
@@ -34,8 +35,27 @@ export default {
                 },
             },
             {
+                test: /\.json$/,
+                type: 'json'
+            },
+            {
+                test: /\.css$/,
+                use: [
+                    "style-loader",
+                    {
+                        loader: "css-loader",
+                        options: {
+                            importLoaders: 1,
+                            modules: true,
+                        },
+                    },
+                ],
+                include: /\.module\.css$/,
+            },
+            {
                 test: /\.css$/,
                 use: ["style-loader", "css-loader"],
+                exclude: /\.module\.css$/,
             },
             {
                 test: /\.svg$/,
@@ -53,5 +73,7 @@ export default {
             directory: join(__dirname, "dist"),
         },
         port: 3000,
-    }
+    },
+    mode: 'development', // Add mode
+    devtool: 'source-map' // Add source maps for better debugging
 }

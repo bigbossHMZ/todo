@@ -1,0 +1,46 @@
+:root {
+    --input-border-error: #DC3545;
+    --input-border-focus: #007BFF;
+    --input-border-hover: #6C757D;
+    --input-border-disabled: #E9ECEF;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.field:hover:not(:disabled):not(:focus):not(.error) {
+    border-color: var(--input-border-hover);
+}
+
+.field:focus:not(:disabled):not(.error) {
+    border-color: var(--input-border-focus);
+}
+
+.field.error {
+    border-color: var(--input-border-error);
+}
+
+
+.field:disabled {
+    border-color: var(--input-border-disabled);
+    background-color: #F8F9FA;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.field:focus-visible:not(:disabled):not(.error) {
+    outline: none;
+    border-color: var(--input-border-focus);
+}
+
+.errorMessage {
+    color: var(--input-border-error);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    text-align: left;
+    width: 100%;
+}

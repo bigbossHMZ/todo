@@ -1,0 +1,96 @@
+.base {
+    border: 3px solid transparent;
+    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
+    transition: all 0.2s ease;
+}
+
+.basePadding {
+    padding: 0.5rem 1rem;
+}
+
+.baseRadius {
+    border-radius: 10px;
+}
+
+.small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.medium {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+}
+
+.large {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+}
+
+.bgAccent {
+    background-color: var(--color-accent);
+}
+
+.bgPrimary {
+    background-color: var(--color-primary);
+}
+
+.bgSecondary {
+    background-color: var(--color-secondary);
+}
+
+.bgTertiary {
+    background-color: var(--color-tertiary);
+}
+
+.txtAccent {
+    color: var(--color-accent);
+}
+
+.txtPrimary {
+    color: var(--color-primary);
+}
+
+.txtSecondary {
+    color: var(--color-secondary);
+}
+
+.txtTertiary {
+    color: var(--color-tertiary);
+}
+
+.txtAccent svg {
+    fill: var(--color-accent);
+}
+
+.txtPrimary svg {
+    fill: var(--color-primary);
+}
+
+.txtSecondary svg {
+    fill: var(--color-secondary);
+}
+
+.txtTertiary svg {
+    fill: var(--color-tertiary);
+}
+
+.borderAccent {
+    border: 3px solid var(--color-accent);
+}
+
+.borderPrimary {
+    border: 3px solid var(--color-primary);
+}
+
+.borderSecondary {
+    border: 3px solid var(--color-secondary);
+}
+
+.borderTertiary {
+    border: 3px solid var(--color-tertiary);
+}
+
+.round {
+    border-radius: 50%;
+}

@@ -1,0 +1,19 @@
+.button {
+    composes: base from '../styles/ui.module.css';
+    composes: basePadding from '../styles/ui.module.css';
+    composes: baseRadius from '../styles/ui.module.css';
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: scale(1.1);
+}
+
+.button:active {
+    transform: scale(0.95) translateY(2px);
+}
+
+.round {
+    composes: round from '../styles/ui.module.css';
+    padding: 0.625rem 0.625rem;
+}

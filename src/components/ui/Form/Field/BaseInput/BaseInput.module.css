@@ -1,0 +1,5 @@
+.input {
+    composes: base from '../../../styles/ui.module.css';
+    composes: basePadding from '../../../styles/ui.module.css';
+    composes: baseRadius from '../../../styles/ui.module.css';
+}
