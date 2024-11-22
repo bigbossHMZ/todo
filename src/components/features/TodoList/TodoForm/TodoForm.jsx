@@ -1,5 +1,6 @@
-import { BaseInput, Button, INPUT_TYPES, SIZES, TextArea, VARIANTS } from '@components/ui';
+import { BaseInput, Button, INPUT_TYPES, TextArea, VARIANTS } from '@components/ui';
 import React, { useState } from 'react';
+import * as styles from './TodoForm.module.css';
 
 
 const INIT_TODO_CREATE = {
@@ -46,8 +47,8 @@ export default function TodoForm({ handleReset, handleCreateAsync }) {
 
     return <>
         <form onSubmit={handleSubmit}>
-            <div className="form-container">
-                <div className='row'>
+            <div className={styles.container}>
+                <div className={styles.row}>
                     <BaseInput
                         value={todoCreate.title}
                         onChange={(e) => setTodoCreate({
@@ -57,7 +58,7 @@ export default function TodoForm({ handleReset, handleCreateAsync }) {
                         borderVariant={VARIANTS.SECONDARY}
                     />
                 </div>
-                <div className='row'>
+                <div className={styles.row}>
                     <TextArea
                         value={todoCreate.description}
                         onChange={(e) => setTodoCreate({
@@ -67,7 +68,7 @@ export default function TodoForm({ handleReset, handleCreateAsync }) {
                         borderVariant={VARIANTS.SECONDARY}
                     />
                 </div>
-                <div className='row'>
+                <div className={styles.row}>
                     <BaseInput
                         type={INPUT_TYPES.DATETIME_LOCAL}
                         value={todoCreate.date}
@@ -78,19 +79,18 @@ export default function TodoForm({ handleReset, handleCreateAsync }) {
                         }
                         borderVariant={VARIANTS.SECONDARY}
                     />
-                    <div className="buttonsContainer">
+                    <div className={styles.buttonsContainer}>
                         <Button
                             type='reset'
                             onClick={handleResetBtn}
-                            bgVariant={VARIANTS.PRIMARY}
-                            size={SIZES.SMALL}
+                            bgVariant={VARIANTS.SECONDARY}
+                            txtVariant={VARIANTS.PRIMARY}
                         >
-                            cancel
+                            Cancel
                         </Button>
                         <Button
                             type='submit'
-                            bgVariant={VARIANTS.SECONDARY}
-                            txtVariant={VARIANTS.PRIMARY}
+                            borderVariant={VARIANTS.SECONDARY}
                         >
                             Add
                         </Button>
