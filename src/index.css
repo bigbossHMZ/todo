@@ -70,16 +70,6 @@ main {
     transform: scale(1.01);
 }
 
-.todo {
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-    background-color: var(--pre-primary-color);
-    border-radius: 20px;
-    overflow-y: auto;
-    width: 100%;
-    height: 100%;
-    transition: all 0.2s ease;
-}
-
 @media (width >=768px) {
     main {
         grid-template-columns: repeat(3, 1fr);
@@ -91,27 +81,11 @@ main {
     max-width: 400px;
 }
 
-
-.todo-header {
-    color: var(--color-tertiary);
-    display: flex;
-    justify-content: space-between;
-    transition: all 0.2s ease;
-}
-
-.todo-header h2 {
-    margin: 0.5rem;
-    padding: 0;
-}
-
-.item-wrapper {
-    margin: 0 1rem;
-}
-
 .item {
     padding: 1rem;
     border-bottom: 1px solid lightgray;
 }
+
 
 .todo-item:hover {
     background-color: var(--color-primary);
@@ -147,6 +121,7 @@ main {
     transform: scale(1.1);
 }
 
+
 .todo-item-title {
     grid-area: title;
     padding: 0;
@@ -166,34 +141,6 @@ main {
 }
 
 
-.add-todo-item-btn-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0.5rem 0;
-}
-
-.add-todo-item-btn {
-    height: 2.5rem;
-    width: 40%;
-    border: none;
-    font-size: 1.3rem;
-    background: linear-gradient(135deg, var(--pre-primary-color) 0%, var(--color-tertiary) 100%);
-    border-radius: 15px;
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-    color: var(--color-secondary);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.add-todo-item-btn:hover {
-    transform: scale(1.05);
-}
-
-
-.todo-footer {
-    padding: 1rem;
-}
 
 
 .checked {

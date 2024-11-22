@@ -59,19 +59,19 @@
     color: var(--color-tertiary);
 }
 
-.txtAccent svg {
+.txtAccent.fill svg {
     fill: var(--color-accent);
 }
 
-.txtPrimary svg {
+.txtPrimary.fill svg {
     fill: var(--color-primary);
 }
 
-.txtSecondary svg {
+.txtSecondary.fill svg {
     fill: var(--color-secondary);
 }
 
-.txtTertiary svg {
+.txtTertiary.fill svg {
     fill: var(--color-tertiary);
 }
 

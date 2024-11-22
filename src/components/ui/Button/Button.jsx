@@ -18,6 +18,7 @@ import * as styles from './Button.module.css';
  * @param {Variant} [props.bgVariant='primary'] - Button background variant.
  * @param {Variant} [props.txtVariant='secondary'] - Button text variant.
  * @param {Variant} [props.borderVariant] - Button border variant.
+ * @param {boolean} [props.fill] - In the case of an svg, indicates if the icon should be filled with text color. If left to false, only the `color` attribute will be painted.
  * @param {Size} [props.size='medium'] - Button size.
  * @param {boolean} [round] - Indicates if the button should be round (content be height=width)/
  * @param {boolean} [props.disabled=false] - Disabled state.
@@ -31,6 +32,7 @@ export default function Button({
     bgVariant = VARIANTS.PRIMARY,
     txtVariant = VARIANTS.SECONDARY,
     borderVariant,
+    fill,
     size = SIZES.MEDIUM,
     round = false,
     disabled = false,
@@ -44,6 +46,7 @@ export default function Button({
         bgVariant && uiStyles['bg' + capitalize(bgVariant)],
         txtVariant && uiStyles['txt' + capitalize(txtVariant)],
         borderVariant && uiStyles['border' + capitalize(borderVariant)],
+        fill && uiStyles.fill,
         round && styles.round,
         className
     ].filter(Boolean).join(' ');

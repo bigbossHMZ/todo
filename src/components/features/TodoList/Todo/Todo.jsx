@@ -1,4 +1,4 @@
-import { Checkbox, SIZES } from '@/components/ui';
+import { BaseInput, Checkbox, SIZES } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
 
@@ -115,16 +115,20 @@ function TodoDate({ value, onChange, onBlur }) {
     </div>
 }
 
+// VOIR ICI pour corriger l'affichage de la date.
 function TodoDateInput({ value, onChange, onBlur }) {
     const { isToday, isPast, isFuture } = checkDateTense(value);
 
-    return <input
-        type="date"
-        className={`todo-item-date-input ${isToday ? "today" :
-            isPast ? "past" :
-                isFuture ? "future" : ""
-            }`}
-        value={value || ""}
+    return <BaseInput
+        type="datetime-local"
+        className={
+            `todo-item-date-input
+            ${isToday ? "today" :
+                isPast ? "past" :
+                    isFuture ? "future" : ""
+            }`
+        }
+        value={value.split('Z')[0] || ""}
         onChange={onChange}
         onBlur={onBlur}
     />;

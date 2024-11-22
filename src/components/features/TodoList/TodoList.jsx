@@ -1,22 +1,33 @@
+import { Button, SIZES, VARIANTS } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
 import { Todo } from './Todo';
 import { TodoForm } from './TodoForm';
+import * as styles from './TodoList.module.css';
 
 /**
     * React Component
     *
     * Renders a list of todo item.
     *
+    * This component can be simplified by creating a list of element layout,
+    * or a one column grid layout.
+    *
     * @param {object} props
-    * @param {TodoList} props.todoList - Object containing the todo list to render
+    * @param {TodoList} props.todoList - Object containing the todo list to render.
     * @param {function(number): Promise<TodoList>} props.deleteTodoList - Function handling deleting TodoList.
     * @param {function(number): Promise<Todo>} props.deleteTodo - Function handling deleting Todo.
     * @param {function(number, TodoUpdate): Promise<Todo>} props.updateTodo - Function handling updating Todo.
     * @param {function(TodoCreate): Promise<Todo>} props.createTodo - Function handling creating Todo.
     * @returns {JSX.Element}
  */
-export default function TodoList({ todoList, deleteTodoList, deleteTodo, updateTodo, createTodo }) {
+export default function TodoList({
+    todoList,
+    deleteTodoList,
+    deleteTodo,
+    updateTodo,
+    createTodo
+}) {
     const handleRemoveTodoList = () => {
         try {
             deleteTodoList(todoList.id)
@@ -26,13 +37,16 @@ export default function TodoList({ todoList, deleteTodoList, deleteTodo, updateT
     }
 
     return (
-        <div className="todo">
+        <div className={styles.todo}>
             <TodoListHeader
                 title={todoList.title}
-                handleRemoveBtnClick={handleRemoveTodoList}
+                handleRemoveBtn={handleRemoveTodoList}
             />
             {todoList.todos.map((todo, index) => (
-                <div key={todo.id} className="item-wrapper">
+                <div
+                    key={todo.id}
+                    className={styles.itemWrapper}
+                >
                     <Todo
                         todo={todo}
                         deleteTodo={deleteTodo}
@@ -45,30 +59,28 @@ export default function TodoList({ todoList, deleteTodoList, deleteTodo, updateT
     );
 };
 
-function TodoListHeader({ title, handleRemoveBtnClick }) {
-    return <div className="todo-header item">
+function TodoListHeader({ title, handleRemoveBtn }) {
+    return <div className={[styles.header, styles.item].join(' ')}>
         <h2>
             {title}
         </h2>
-        <RemoveButton handleOnClick={handleRemoveBtnClick} />
+        <Button
+            className={styles.removeBtn}
+            onClick={handleRemoveBtn}
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 6h18" strokeWidth="2" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" strokeWidth="2" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" strokeWidth="2" />
+            </svg>
+        </Button>
     </div>
-}
-
-// refactor this component with TodoRemoveButton from Todo.jsx
-function RemoveButton({ handleOnClick }) {
-    return <button className="todo-item-remove-btn" onClick={handleOnClick}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="M3 6h18" strokeWidth="2" />
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" strokeWidth="2" />
-            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" strokeWidth="2" />
-        </svg>
-    </button>
 }
 
 function TodoListFooter({ createTodo, todoListId }) {
     const [isAddingTask, setIsAddingTask] = useState(false);
 
-    const handleAddNewTaskBtn = () => {
+    const handleNewTodoBtn = () => {
         setIsAddingTask(true);
     }
 
@@ -76,29 +88,24 @@ function TodoListFooter({ createTodo, todoListId }) {
         setIsAddingTask(false);
     }
 
-    const handleTodoCreation = async (todoCreate) => {
-        try {
-            await createTodo({ ...todoCreate, todoListId: todoListId });
-            setIsAddingTask(false);
-        } catch (error) {
-            console.error("An error has occured while creating todo.", error);
-        }
-
-    }
-
-    return <div className="todo-footer">
+    return <div className={styles.footer}>
         {!isAddingTask ?
-            <AddTodoBtn handle={handleAddNewTaskBtn} /> :
+            <div className={styles.btnContainer}>
+                <Button
+                    bgVariant={VARIANTS.TERTIARY}
+                    txtVariant={VARIANTS.PRIMARY}
+                    size={SIZES.LARGE}
+                    onClick={handleNewTodoBtn}
+                >
+                    New Todo
+                </Button>
+            </div>
+            :
             <TodoForm
                 handleReset={handleFormCancelBtn}
-                handleCreateAsync={handleTodoCreation}
+                createTodo={createTodo}
+                todoListId={todoListId}
             />
         }
-    </div>
-}
-
-function AddTodoBtn({ handle }) {
-    return <div className="add-todo-item-btn-container">
-        <button className="add-todo-item-btn" onClick={handle}>New task</button>
     </div>
 }
