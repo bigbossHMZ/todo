@@ -7,7 +7,7 @@ import '../types/types';
     *
     * Provide methods for CRUD operations while maintaining state of todo lists.
     *
-    * @typedef {Object} TodoListsManager
+    * @typedef {Object} TodoListManager
     * @property {TodoList[]} todoLists - An array representing the current list of todo lists.
     * @property {boolean} loading - A flag indicating wether the todo lists are being loaded.
     * @property {function(TodoListCreate): Promise<TodoList>} createTodoList - A function to add a new todo list.
@@ -15,9 +15,9 @@ import '../types/types';
     * @property {function(TodoCreate): Promise<Todo>} createTodo - A function to add a new todo.
     * @property {function(number, TodoUpdate): Promise<Todo>} updateTodo - A function update an existing todo.
     * @property {function(number): Promise<Todo>} deleteTodo - A function to remove a todo by its ID.
-    * @returns {TodoListsManager} An object representing the state of todo lists, loading states and functions for CRUD Operations.
+    * @returns {TodoListManager} An object representing the state of todo lists, loading states and functions for CRUD Operations.
 */
-const useTodoLists = () => {
+const useTodoListManager = () => {
     const [todoLists, setTodoLists] = useState([]);
     const [loading, setLoading] = useState(true)
 
@@ -113,4 +113,4 @@ const useTodoLists = () => {
     }
 }
 
-export default useTodoLists;
+export default useTodoListManager;

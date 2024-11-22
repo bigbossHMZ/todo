@@ -1,13 +1,12 @@
-import { Todo, TodoForm } from '@/components/features/Todo';
 import '@/types/types';
 import React, { useState } from 'react';
+import { Todo } from './Todo';
+import { TodoForm } from './TodoForm';
 
 /**
     * React Component
     *
-    * A todo lists with all it's todo item.
-    *
-    * Renders a todo list, with delete button, all the children todos and a footer to add an item.
+    * Renders a list of todo item.
     *
     * @param {object} props
     * @param {TodoList} props.todoList - Object containing the todo list to render
@@ -91,8 +90,8 @@ function TodoListFooter({ createTodo, todoListId }) {
         {!isAddingTask ?
             <AddTodoBtn handle={handleAddNewTaskBtn} /> :
             <TodoForm
-                handleCancelBtn={handleFormCancelBtn}
-                handleTodoCreation={handleTodoCreation}
+                handleReset={handleFormCancelBtn}
+                handleCreateAsync={handleTodoCreation}
             />
         }
     </div>

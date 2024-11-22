@@ -1,8 +1,9 @@
 import { PlusIcon } from '@/assets';
-import { TodoList, TodoListForm } from '@/components/features/Todo';
-import { useTodoLists } from "@/hooks";
+import { useTodoListManager } from '@/hooks';
 import '@/types/types';
 import React, { useState } from 'react';
+import { TodoList } from '../TodoList';
+import { TodoListForm } from './TodoListForm';
 
 // ajouter des JSdocs et comprendre comment ça marche ____ OK
 // creer todo ____ OK
@@ -23,12 +24,18 @@ import React, { useState } from 'react';
 /**
     * React Component
     *
-    * Renders the list of todo lists and provide functionality to add and remove lists.
-    * Displys a loading state while date is being fetched.
+    * Renders TodoLists in layout and handle creation of new TodoLists
+    * Displays a loading state while date is being fetched.
+    *
+    * Uses usTodoListManagerHook, which handle all CRUD operations of Todo and TodoList
+    * Might refactor this bit by splitting hook todos, todolists.
+    *
+    * TODO: dragging Todos between todoLists
+    * TODO: removing Todo by dragging to bin.
     *
     * @returns {JSX.Element} The rendered JSX of the TodoLists compon¸˛ent.
 */
-export default function TodoLists() {
+export default function TodoListManager() {
     const {
         todoLists,
         loading,
@@ -37,7 +44,7 @@ export default function TodoLists() {
         deleteTodo,
         updateTodo,
         createTodo
-    } = useTodoLists();
+    } = useTodoListManager();
 
     const [isCreatingTodoList, setIsCreatingTodoList] = useState(false);
 

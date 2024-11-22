@@ -1,4 +1,4 @@
-import { TodoLists } from '@/components/features/Todo';
+import { TodoListManager } from '@/components/features/';
 import { DarkModeToggle } from '@/components/ui';
 import React, { useState } from 'react';
 
@@ -24,7 +24,7 @@ function Header({ isDark, setIsDark }) {
 
 function Main() {
     return <main>
-        <TodoLists />
+        <TodoListManager />
     </main>
 }
 

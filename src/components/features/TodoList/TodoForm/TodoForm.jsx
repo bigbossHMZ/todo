@@ -2,12 +2,29 @@ import { BaseInput, Button, INPUT_TYPES, SIZES, TextArea, VARIANTS } from '@comp
 import React, { useState } from 'react';
 
 
-export default function TodoForm({ handleCancelBtn, handleTodoCreation }) {
-    const [todoCreate, setTodoCreate] = useState({
-        "title": "",
-        "description": "",
-        "date": ""
-    })
+const INIT_TODO_CREATE = {
+    "title": "",
+    "description": "",
+    "date": ""
+};
+
+/**
+ * Component
+ *
+ * Simple form for the creation of a new Todo Item.
+ *
+ * @param {Object} props
+ * @param {function} props.handleReset - A function to handle cancel button.
+ * @param {Object} props.handleCreate - A function for handling the creation of Todo. Async function
+ * @returns
+ */
+export default function TodoForm({ handleReset, handleCreateAsync }) {
+    const [todoCreate, setTodoCreate] = useState(INIT_TODO_CREATE)
+
+    const handleResetBtn = () => {
+        handleReset?.();
+        setTodoCreate(INIT_TODO_CREATE);
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -20,7 +37,7 @@ export default function TodoForm({ handleCancelBtn, handleTodoCreation }) {
                 ...todoCreate,
                 date: new Date(todoCreate.date).toISOString()
             };
-            await handleTodoCreation(formData);
+            await handleCreateAsync(formData);
         } catch (error) {
             console.error("An error has occurred while creating todo.", error);
         }
@@ -64,7 +81,7 @@ export default function TodoForm({ handleCancelBtn, handleTodoCreation }) {
                     <div className="buttonsContainer">
                         <Button
                             type='reset'
-                            onClick={handleCancelBtn}
+                            onClick={handleResetBtn}
                             bgVariant={VARIANTS.PRIMARY}
                             size={SIZES.SMALL}
                         >
