@@ -57,18 +57,7 @@ main {
     gap: 1.5rem;
 }
 
-.card {
-    padding: 0.5rem;
-    background-color: transparent;
-    border-radius: 0.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
-.card:hover {
-    transform: scale(1.01);
-}
 
 @media (width >=768px) {
     main {
@@ -157,41 +146,6 @@ main {
 
 .future {
     color: #34d399;
-}
-
-.add-todo-list-btn {
-    border: none;
-    background-color: var(--pre-primary-color);
-
-    width: 40%;
-    aspect-ratio: 1 / 1;
-    padding: 1.5rem;
-
-    box-shadow: 0 2px 2px hsla(175, 50%, 10%, .3), 0 4px 4px hsla(175, 50%, 10%, .15);
-    transition: all 0.3s ease;
-}
-
-.add-todo-list-btn svg {
-    height: 100%;
-    width: 100%;
-    transition: all 0.3s ease;
-}
-
-.add-todo-list-btn svg path {
-    fill: var(--color-tertiary);
-    transition: all 0.3s ease;
-}
-
-.add-todo-list-btn:hover svg path {
-    fill: var(--color-primary);
-    transition: all 0.3s ease;
-}
-
-.add-todo-list-btn:hover {
-    transform: scale(1.2);
-    color: var(--pre-primary-color);
-    background-color: var(--color-tertiary);
-    transition: all 0.3s ease;
 }
 
 @media (width >=768px) {

@@ -1,9 +1,11 @@
 import { PlusIcon } from '@/assets';
+import { Button, SIZES, VARIANTS } from '@/components/ui';
 import { useTodoListManager } from '@/hooks';
 import '@/types/types';
 import React, { useState } from 'react';
 import { TodoList } from '../TodoList';
 import { TodoListForm } from './TodoListForm';
+import * as styles from './TodoListManager.module.css';
 
 // ajouter des JSdocs et comprendre comment ça marche ____ OK
 // creer todo ____ OK
@@ -53,7 +55,7 @@ export default function TodoListManager() {
     return <>
         {
             todoLists.map((list) => (
-                <div key={list.id} className="card">
+                <div key={list.id} className={styles.card}>
                     <TodoList
                         todoList={list}
                         deleteTodoList={deleteTodoList}
@@ -64,12 +66,12 @@ export default function TodoListManager() {
                 </div>
             ))
         }
-        <div className="card">
+        <div className={styles.card}>
             {
                 isCreatingTodoList ?
                     <TodoListForm
                         createTodoList={createTodoList}
-                        toggleIsCreating={() => setIsCreatingTodoList(false)}
+                        handleCancel={() => setIsCreatingTodoList(false)}
                     /> :
                     <AddTodoListBtn
                         handleOnClick={() => setIsCreatingTodoList(true)}
@@ -91,7 +93,15 @@ export default function TodoListManager() {
     * @returns {JSX.Element}
 */
 function AddTodoListBtn({ handleOnClick }) {
-    return <button onClick={handleOnClick} className="add-todo-list-btn">
-        <PlusIcon />
-    </button>
+    return <Button
+        className={styles.button}
+        onClick={handleOnClick}
+        txtVariant={VARIANTS.TERTIARY}
+        fill={true}
+        size={SIZES.MEDIUM}
+    >
+        <div className={styles.iconContainer}>
+            <PlusIcon />
+        </div>
+    </Button>
 }

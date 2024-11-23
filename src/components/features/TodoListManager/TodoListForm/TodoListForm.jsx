@@ -1,10 +1,16 @@
+import { BaseInput, Button, VARIANTS } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
+import * as styles from './TodoListForm.module.css';
+
+const INIT_TODO_CREATE = {
+    title: ""
+};
 
 /**
     * React Component.
     *
-    * Form to create a new todo list. Accepts user input and submits to add the todo list.
+    * Renders a form to create a new todo list. Accepts user input and submits to add the todo list.
     *
     * @param {object} props
     * @param {function(TodoListCreate): Promise<TodoList>} props.createTodoList - Function to add new todo list. Provided by `useTodoList` hook.
@@ -12,10 +18,13 @@ import React, { useState } from 'react';
     *
     * @returns {JSX.Element}
 */
-export default function TodoListForm({ createTodoList, toggleIsCreating }) {
-    const [todoListCreate, setTodoListCreate] = useState({
-        title: ""
-    })
+export default function TodoListForm({ createTodoList, handleCancel }) {
+    const [todoListCreate, setTodoListCreate] = useState(INIT_TODO_CREATE);
+
+    const handleReset = () => {
+        handleCancel?.();
+        setTodoListCreate(INIT_TODO_CREATE);
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -24,22 +33,34 @@ export default function TodoListForm({ createTodoList, toggleIsCreating }) {
         } catch (error) {
             console.error("An error occurred while creating todo list", error);
         } finally {
-            toggleIsCreating();
+            handleCancel?.();
         }
     }
 
-    return (
-        <form onSubmit={handleSubmit}>
-            <input
-                type="text"
-                placeholder="Title..."
+    return <form onSubmit={handleSubmit}>
+        <div className={styles.container}>
+            <BaseInput
+                placeholder='Title...'
+                borderVariant={VARIANTS.SECONDARY}
                 value={todoListCreate.title}
                 onChange={e => setTodoListCreate(
                     { ...todoListCreate, title: e.target.value }
                 )}
             />
-            <button type='submit'>Create {todoListCreate.title}</button>
-            <button onClick={toggleIsCreating}>Cancel</button>
-        </form>
-    )
+            <Button
+                onClick={handleReset}
+                borderVariant={VARIANTS.SECONDARY}
+            >
+                Cancel
+            </Button>
+            <Button
+                type='submit'
+                bgVariant={VARIANTS.TERTIARY}
+                txtVariant={VARIANTS.PRIMARY}
+            >
+                Create
+            </Button>
+        </div>
+    </form >
+
 }

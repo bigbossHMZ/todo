@@ -1,0 +1,10 @@
+.container {
+    composes: base from '../../../ui/styles/ui.module.css';
+    /* composes: borderSecondary from '../../../ui/styles/ui.module.css'; */
+    background-color: var(--pre-primary-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 2rem 2.5rem;
+    border-radius: 14px;
+}
