@@ -37,7 +37,7 @@ export default function TodoList({
     }
 
     return (
-        <div className={styles.todo}>
+        <div className={styles.todoList}>
             <TodoListHeader
                 title={todoList.title}
                 handleRemoveBtn={handleRemoveTodoList}
@@ -94,7 +94,7 @@ function TodoListFooter({ createTodo, todoListId }) {
                 <Button
                     bgVariant={VARIANTS.TERTIARY}
                     txtVariant={VARIANTS.PRIMARY}
-                    size={SIZES.LARGE}
+                    size={SIZES.MEDIUM}
                     onClick={handleNewTodoBtn}
                 >
                     New Todo

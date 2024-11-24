@@ -1,6 +1,7 @@
-import { BaseInput, Checkbox, SIZES } from '@/components/ui';
+import { BaseInput, Button, Checkbox, SIZES } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
+import * as styles from './Todo.module.css';
 
 /**
  * @param {string | number | Date} inputDate
@@ -39,8 +40,9 @@ export default function Todo({ todo, deleteTodo, updateTodo }) {
         "date": null,
         "title": null,
         "description": null
-        // add description and title.
     });
+
+    const { isToday, isPast, isFuture } = checkDateTense(todo.date);
 
     const handleRemoveTodo = () => {
         try {
@@ -69,82 +71,75 @@ export default function Todo({ todo, deleteTodo, updateTodo }) {
         }
     }
 
-    return <div className="todo-item item">
+    return <div
+        className={styles.item}
+    >
         <Checkbox
+            className={styles.checkbox}
             checked={todo.checked}
             onChange={handleCheckedUpdate}
             round={true}
             size={SIZES.LARGE}
         />
-        <TodoHeader
-            checked={todo.checked}
-            title={todo.title}
-        />
+        <h3
+            className={
+                `${styles.title} ${todo.checked ? styles.checked : ''}`
+            }>{todo.title}</h3>
         {
             todo.description &&
-            <TodoDescription
-                description={todo.description}
-                checked={todo.checked}
-            />
+            <p
+                className={
+                    `${styles.description} ${todo.checked
+                        ? styles.checked
+                        : ''}`
+                }>{todo.description}</p>
         }
         {
             todo.date &&
-            <TodoDate
-                value={todo.date}
-                onChange={e => setTodoUpdate({ ...todoUpdate, date: e.target.value })}
+            <BaseInput
+                type="datetime-local"
+                className={
+                    `${styles.date} ${isToday ? styles.today :
+                        isPast ? styles.past :
+                            isFuture ? styles.future : ""
+                    }`
+                }
+                value={todo.date.split('Z')[0] || ""}
+                onChange={
+                    e => setTodoUpdate({
+                        ...todoUpdate, date: e.target.value
+                    })}
                 onBlur={handleUpdateTodo}
-            />}
-        <TodoRemoveButton
-            handleOnClick={handleRemoveTodo}
-        />
-    </div>
-}
-
-function TodoHeader({ title, checked }) {
-    return <h3 className={`todo-item-title ${checked ? 'checked' : ''}`}>{title}</h3>
-}
-
-function TodoDescription({ description, checked }) {
-    return <p className={`todo-item-description ${checked ? 'checked' : ''}`}>{description}</p>
-}
-
-function TodoDate({ value, onChange, onBlur }) {
-    return <div className="todo-item-date">
-        <TodoDateLogo />
-        <TodoDateInput value={value} onChange={onChange} onBlur={onBlur} />
-    </div>
-}
-
-// VOIR ICI pour corriger l'affichage de la date.
-function TodoDateInput({ value, onChange, onBlur }) {
-    const { isToday, isPast, isFuture } = checkDateTense(value);
-
-    return <BaseInput
-        type="datetime-local"
-        className={
-            `todo-item-date-input
-            ${isToday ? "today" :
-                isPast ? "past" :
-                    isFuture ? "future" : ""
-            }`
+                disabled={true}
+                size={SIZES.SMALL}
+            />
         }
-        value={value.split('Z')[0] || ""}
-        onChange={onChange}
-        onBlur={onBlur}
-    />;
-}
+        <div className={styles.filler}></div>
+        <Button
+            className={styles.removeBtn}
 
-
-function TodoRemoveButton({ handleOnClick }) {
-    return <button className="todo-item-remove-btn" onClick={handleOnClick}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="M3 6h18" strokeWidth="2" />
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" strokeWidth="2" />
-            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" strokeWidth="2" />
-        </svg>
-    </button>
-}
-
-function TodoDateLogo() {
-    return <div className="todo-item-date-logo">📅</div>
+            onClick={handleRemoveTodo}
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1.5rem"
+                height="1.5rem"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor">
+                <path
+                    d="M3 6h18"
+                    strokeWidth="2"
+                />
+                <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+                    strokeWidth="2"
+                />
+                <path
+                    d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                    strokeWidth="2"
+                />
+            </svg>
+        </Button>
+    </div>
 }

@@ -65,107 +65,14 @@ main {
     }
 }
 
-.todo-list-creator {
-    min-height: 200px;
-    max-width: 400px;
-}
-
-.item {
-    padding: 1rem;
-    border-bottom: 1px solid lightgray;
-}
-
-
-.todo-item:hover {
-    background-color: var(--color-primary);
-    transition: all 0.2s ease;
-}
-
-.todo-item {
-    display: grid;
-    grid-template-columns: 2rem auto 2rem;
-    grid-template-rows: auto auto auto;
-    gap: 0.3rem 1rem;
-
-    grid-template-areas:
-        'checkbox title'
-        'checkbox description'
-        'checkbox date';
-}
-
-.todo-item-checkbox {
-    grid-area: checkbox;
-}
-
-.todo-item-remove-btn {
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-    color: lightcoral;
-    transition: all 0.2s ease;
-}
-
-.todo-item-remove-btn:hover {
-    color: #ff0000;
-    transform: scale(1.1);
-}
-
-
-.todo-item-title {
-    grid-area: title;
-    padding: 0;
-    padding-top: 3px;
-    margin: 0;
-    color: var(--color-secondary);
-    transition: all 0.2s ease;
-}
-
-.todo-item-description {
-    grid-area: description;
-    color: gray;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-
-
-
-.checked {
-    text-decoration: line-through;
-}
-
-.past {
-    color: #f87171;
-}
-
-.today {
-    color: var(--color-secondary);
-}
-
-.future {
-    color: #34d399;
-}
-
 @media (width >=768px) {
     html {
         font-size: 12px;
     }
-
-    /* .todo {
-        max-width: 60%;
-        min-width: 60%;
-    } */
 }
 
 @media (width >=996px) {
     html {
         font-size: 16px;
     }
-
-    /* .todo {
-        max-width: 60%;
-        min-width: 60%;
-    } */
 }
