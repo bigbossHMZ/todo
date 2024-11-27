@@ -57,7 +57,7 @@
  */
 
 /**
- * @typedef {'text' | 'textarea' | 'date' | 'checkbox'} InputType
+ * @typedef {'text' | | 'date' | 'checkbox' | datetime-local} InputType
  */
 
 

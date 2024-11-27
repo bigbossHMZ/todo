@@ -1,4 +1,4 @@
-import { Button } from '@components/ui';
+import { Button, VARIANTS } from '@components/ui';
 import React from 'react';
 import { ReactComponent as MoonIcon } from './assets/moon-crescent.svg';
 import { ReactComponent as SunIcon } from './assets/sunny-day.svg';
@@ -9,8 +9,9 @@ export default function DarkModeToggle({ isDark, setIsDark }) {
     return (
         <Button
             className={styles.button}
-            round='true'
-            txtVariant='secondary'
+            round={true}
+            fill={true}
+            txtVariant={VARIANTS.SECONDARY}
             onClick={() => setIsDark(!isDark)}
         >
             <div className={styles.container}>

@@ -38,24 +38,28 @@ export default {
                 test: /\.json$/,
                 type: 'json'
             },
+            // {
+            //     test: /\.css$/,
+            //     use: [
+            //         "style-loader",
+            //         {
+            //             loader: "css-loader",
+            //             options: {
+            //                 importLoaders: 1,
+            //                 modules: true,
+            //             },
+            //         },
+            //     ],
+            //     include: /\.module\.css$/,
+            // },
+            // {
+            //     test: /\.css$/,
+            //     use: ["style-loader", "css-loader"],
+            //     exclude: /\.module\.css$/,
+            // },
             {
                 test: /\.css$/,
-                use: [
-                    "style-loader",
-                    {
-                        loader: "css-loader",
-                        options: {
-                            importLoaders: 1,
-                            modules: true,
-                        },
-                    },
-                ],
-                include: /\.module\.css$/,
-            },
-            {
-                test: /\.css$/,
-                use: ["style-loader", "css-loader"],
-                exclude: /\.module\.css$/,
+                loader: "style-loader!css-loader?modules=true"
             },
             {
                 test: /\.svg$/,

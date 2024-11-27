@@ -3,10 +3,10 @@ import { INPUT_TYPES } from "@/components/ui/Form";
 import { capitalize } from "@/components/ui/utils";
 import '@/types/types.js';
 import React from "react";
-import * as uiStyles from '../../../styles/ui.module.css';
+import uiStyles from '../../../styles/ui.module.css';
 import useFieldLogic from "../hooks/useFieldLogic";
-import * as fieldStyles from '../styles/field.module.css';
-import * as styles from './BaseInput.module.css';
+import fieldStyles from '../styles/field.module.css';
+import styles from './BaseInput.module.css';
 
 
 /**
@@ -61,9 +61,9 @@ export default function BaseInput({
         errorMessage,
         handleChange,
         handleBlur
-    } = useFieldLogic({ validate, onChange, onBlur });
+    } = useFieldLogic({ validate, onChange, onBlur, disabled });
 
-    const buttonClasses = [
+    const baseInputClasses = [
         styles.input,
         fieldStyles.field,
         uiStyles[size],
@@ -76,7 +76,7 @@ export default function BaseInput({
 
     return <div className={fieldStyles.container}>
         <input
-            className={buttonClasses}
+            className={baseInputClasses}
             id={name}
             type={type}
             checked={checked}
@@ -90,8 +90,10 @@ export default function BaseInput({
             aria-required={required}
             onChange={handleChange}
             onBlur={handleBlur}
+            aria-disabled={disabled}
             aria-invalid={hasError}
             aria-describedby={hasError ? `${name}-error` : undefined}
+            role="textbox"
             {...props}
         />
         {
