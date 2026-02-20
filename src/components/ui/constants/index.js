@@ -1,2 +1,2 @@
-export { SIZES } from "./sizes";
-export { VARIANTS } from "./variants";
+export { SIZES } from "./sizes.js";
+export { VARIANTS } from "./variants.js";

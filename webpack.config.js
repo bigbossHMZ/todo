@@ -5,7 +5,8 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export default {
+
+const modules = {
     entry: "./src/index.jsx",
     output: {
         path: _resolve(__dirname, "dist"),
@@ -38,28 +39,26 @@ export default {
                 test: /\.json$/,
                 type: 'json'
             },
-            // {
-            //     test: /\.css$/,
-            //     use: [
-            //         "style-loader",
-            //         {
-            //             loader: "css-loader",
-            //             options: {
-            //                 importLoaders: 1,
-            //                 modules: true,
-            //             },
-            //         },
-            //     ],
-            //     include: /\.module\.css$/,
-            // },
-            // {
-            //     test: /\.css$/,
-            //     use: ["style-loader", "css-loader"],
-            //     exclude: /\.module\.css$/,
-            // },
             {
                 test: /\.css$/,
-                loader: "style-loader!css-loader?modules=true"
+                exclude: /\.module\.css$/,
+                use: ["style-loader", "css-loader"],
+            },
+            {
+                test: /\.module\.css$/,
+                use: [
+                    "style-loader", // Injects styles into the DOM
+                    {
+                        loader: "css-loader",
+                        options: {
+                            esModule: false, // I need to understand this better
+                            modules: {
+                                localIdentName: "[name]__[local]__[hash:base64:5]", // For unique class names
+                            },
+                            importLoaders: 1, // Ensures the correct loader is applied after css-loader
+                        },
+                    },
+                ],
             },
             {
                 test: /\.svg$/,
@@ -78,6 +77,8 @@ export default {
         },
         port: 3000,
     },
-    mode: 'development', // Add mode
-    devtool: 'source-map' // Add source maps for better debugging
+    mode: 'development',
+    devtool: 'source-map'
 }
+
+export default modules;

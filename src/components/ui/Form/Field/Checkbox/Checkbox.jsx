@@ -1,8 +1,8 @@
 import { capitalize, INPUT_TYPES, SIZES, VARIANTS } from '@/components/ui/';
 import React from 'react';
 import '../../../../../types/types';
-import * as uiStyles from '../../../styles/ui.module.css';
-import * as styles from './Checkbox.module.css';
+import uiStyles from '../../../styles/ui.module.css';
+import styles from './Checkbox.module.css';
 
 
 /**

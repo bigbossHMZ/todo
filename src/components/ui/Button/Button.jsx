@@ -2,8 +2,8 @@ import { capitalize } from "@/components/ui/utils";
 import { SIZES, VARIANTS } from "@components/ui/constants";
 import React from "react";
 import '../../../types/types.js';
-import * as uiStyles from '../styles/ui.module.css';
-import * as styles from './Button.module.css';
+import uiStyles from '../styles/ui.module.css';
+import styles from './Button.module.css';
 
 
 /**

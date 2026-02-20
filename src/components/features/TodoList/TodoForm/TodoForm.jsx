@@ -1,6 +1,6 @@
 import { BaseInput, Button, INPUT_TYPES, TextArea, VARIANTS } from '@components/ui';
 import React, { useState } from 'react';
-import * as styles from './TodoForm.module.css';
+import styles from './TodoForm.module.css';
 
 
 const INIT_TODO_CREATE = {
@@ -61,6 +61,7 @@ export default function TodoForm({ handleReset, createTodo, todoListId }) {
                 <div className={styles.row}>
                     <BaseInput
                         value={todoCreate.title}
+                        bgVariant={VARIANTS.SECONDARY}
                         onChange={(e) => setTodoCreate({
                             ...todoCreate, title: e.target.value
                         })}

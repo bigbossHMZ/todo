@@ -1,7 +1,7 @@
 import { BaseInput, Button, Checkbox, SIZES } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
-import * as styles from './Todo.module.css';
+import styles from './Todo.module.css';
 
 /**
  * @param {string | number | Date} inputDate

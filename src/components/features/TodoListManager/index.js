@@ -1,1 +1,1 @@
-export { default as TodoListManager } from './TodoListManager';
+export { default as TodoListManager } from './TodoListManager.jsx';

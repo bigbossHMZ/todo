@@ -1,7 +1,7 @@
 import { BaseInput, Button, VARIANTS } from '@/components/ui';
 import '@/types/types';
 import React, { useState } from 'react';
-import * as styles from './TodoListForm.module.css';
+import styles from './TodoListForm.module.css';
 
 const INIT_TODO_CREATE = {
     title: ""

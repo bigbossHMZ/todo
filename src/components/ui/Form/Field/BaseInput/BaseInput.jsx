@@ -1,13 +1,12 @@
 import { SIZES, VARIANTS } from "@/components/ui/constants";
 import { INPUT_TYPES } from "@/components/ui/Form";
-import { capitalize } from "@/components/ui/utils";
+import { bg, border, classExists, txt } from "@/components/ui/utils";
 import '@/types/types.js';
 import React from "react";
 import uiStyles from '../../../styles/ui.module.css';
 import useFieldLogic from "../hooks/useFieldLogic";
 import fieldStyles from '../styles/field.module.css';
 import styles from './BaseInput.module.css';
-
 
 /**
  * Component
@@ -67,9 +66,11 @@ export default function BaseInput({
         styles.input,
         fieldStyles.field,
         uiStyles[size],
-        uiStyles['bg' + capitalize(bgVariant)],
-        uiStyles['txt' + capitalize(txtVariant)],
-        borderVariant && uiStyles['border' + capitalize(borderVariant)],
+        classExists(bg(bgVariant), uiStyles)
+            ? uiStyles[bg(bgVariant)]
+            : uiStyles.bgPrimary,
+        uiStyles[txt(txtVariant)],
+        borderVariant && uiStyles[border(borderVariant)],
         hasError && fieldStyles.error,
         className
     ].filter(Boolean).join(' ');

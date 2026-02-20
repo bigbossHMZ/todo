@@ -1,1 +1,1 @@
-export { INPUT_TYPES } from './inputTypes';
+export { INPUT_TYPES } from './inputTypes.js';

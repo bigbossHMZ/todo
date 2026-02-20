@@ -5,7 +5,7 @@ import '@/types/types';
 import React, { useState } from 'react';
 import { TodoList } from '../TodoList';
 import { TodoListForm } from './TodoListForm';
-import * as styles from './TodoListManager.module.css';
+import styles from './TodoListManager.module.css';
 
 // ajouter des JSdocs et comprendre comment ça marche ____ OK
 // creer todo ____ OK

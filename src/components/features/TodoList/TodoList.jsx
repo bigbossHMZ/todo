@@ -3,7 +3,7 @@ import '@/types/types';
 import React, { useState } from 'react';
 import { Todo } from './Todo';
 import { TodoForm } from './TodoForm';
-import * as styles from './TodoList.module.css';
+import styles from './TodoList.module.css';
 
 /**
     * React Component

@@ -2,10 +2,10 @@ import { SIZES, VARIANTS } from "@/components/ui/constants";
 import { capitalize } from "@/components/ui/utils";
 import React from "react";
 import '../../../../../types/types';
-import * as uiStyles from '../../../styles/ui.module.css';
+import uiStyles from '../../../styles/ui.module.css';
 import useFieldLogic from "../hooks/useFieldLogic";
-import * as fieldStyles from '../styles/field.module.css';
-import * as styles from './TextArea.module.css';
+import fieldStyles from '../styles/field.module.css';
+import styles from './TextArea.module.css';
 
 
 /**

@@ -1,9 +1,7 @@
 import { SIZES, VARIANTS } from '@/components/ui/constants';
-import { capitalize } from '@/components/ui/utils';
+import { bg, capitalize } from '@/components/ui/utils';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { default as BaseInput } from './BaseInput';
-
-console.log('uiStyles:', require('../../../styles/ui.module.css'));
 
 describe('BaseInput', () => {
     // Test are grouped by functionality.
@@ -110,8 +108,6 @@ describe('BaseInput', () => {
 
             test('handles invalid variant gracefully', () => {
                 // Arrange
-                const consoleError = jest.spyOn(console, 'error').mockImplementation(() => { });
-
                 render(
                     <BaseInput
                         name='test-input'
@@ -124,17 +120,16 @@ describe('BaseInput', () => {
 
                 // Assert
                 expect(inputElement).toHaveClass('bgPrimary');  // Falls back to default
-                expect(consoleError).toHaveBeenCalled();  // Optional: verify error was logged
-
-                // Cleanup
-                consoleError.mockRestore();
             });
 
             for (const variant of Object.values(VARIANTS)) {
                 describe(`${variant} variant`, () => {
+
                     test(`renders with ${variant} background variant`, () => {
                         // Arrange
-                        const expectedClassName = `bg${capitalize(variant)}`
+                        // let classExistsSpy = jest.spyOn(classExists, 'classExists');
+                        // classExistsSpy.mockReturnValue(true);
+                        const expectedClassName = bg(variant);
                         render(
                             <BaseInput
                                 name='test-input'
@@ -204,9 +199,6 @@ describe('BaseInput', () => {
 
                     // Act
                     const inputElement = screen.getByRole('textbox');
-                    // Debug
-                    console.log('Element className:', inputElement.className);
-                    console.log('Size being tested:', size);
 
                     // Assert
                     expect(inputElement).toHaveClass(size);
